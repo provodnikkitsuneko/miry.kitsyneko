@@ -1,0 +1,174 @@
+/* Базовые настройки страницы */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: #ffffff; /* Тёмный фон (можно поменять на белый #ffffff) */
+    color: #212121;            /* Цвет текста (если фон белый, поставьте #212121) */
+    line-height: 1.6;
+}
+/* 1. Верхнее меню навигации (как шапка Google Сайтов) */
+nav {
+    background-color: #000000;
+    padding: 15px 25px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end; /* Ссылки справа, как в Google Sites */
+    gap: 20px;
+    border-bottom: 1px solid #2e2e3a;
+    position: sticky;          /* Меню прилипает к верху при прокрутке */
+    top: 0;
+    z-index: 100;
+}
+nav a {
+    color: #eaeaf0;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+nav a:hover {
+    color: #ff9e44;
+}
+.baner {
+    display: bloсk;
+    width: 100%;
+    max-width: 1750px;
+    height: 100%;
+    margin: 0 auto;
+    object-fit: cover;
+}
+.buttons {
+    background-color: #000000; /* Чёрный фон */
+    padding: 15px 10px;        /* Отступы сверху/снизу и по бокам */
+    display: flex;
+    flex-wrap: wrap;           /* Перенос на новую строку, если не влезают на узком экране */
+    justify-content: center;   /* Кнопки по центру */
+    gap: 50px;                 /* Расстояние между кнопками */
+}
+.buttons a {
+    background-color: #ffffff; /* Белый цвет кнопки */
+    color: #000000;            /* Чёрный цвет текста */
+    text-decoration: none;     /* Убираем стандартное подчёркивание ссылки */
+    padding: 13px 50px;        /* Высота и ширина кнопки вокруг текста */
+    border-radius: 5px;        /* Скругление углов */
+    font-weight: bold;         /* Жирный шрифт */
+    display: inline-block;
+}
+/* Эффект при наведении курсора */
+.buttons a:hover {
+    background-color: #ff7518; /* Кнопка становится чуть серой при наведении */
+    color: #6b310a;
+}
+h2 {
+    text-align: center;        /* Выравнивает текст строго по центру */
+    font-style: italic;        /* Делает текст наклонным (курсивом) */
+    background-color: #f2f2f2;
+    font-weight: 250;          /* Тонкий (обычный) шрифт вместо жирного bold */
+    font-size: 23px;
+}
+h1, h2, h3, p, ul {
+    margin: 0;                 /* Убирает все белые зазоры сверху и снизу */
+}
+img {
+    display: block;            /* Убирает белую полоску под картинками */
+}
+/* Общий блок по центру: ставит «Список миров» слева, а «Что тут есть?» справа */
+.middle-section {
+    max-width: 1200px;         /* Ограничиваем общую ширину и ставим всю конструкцию по центру */
+    margin: 27px auto;         /* Отступы сверху/снизу и центрирование по горизонтали */
+    padding: 0 20px;
+    display: flex;             /* Ставим левую и правую колонки рядом */
+    justify-content: center;   /* Выравниваем обе колонки по центру страницы */
+    align-items: flex-start;   /* Выравниваем обе колонки по верхнему краю */
+    gap: 43px;                 /* Расстояние между левой и правой колонками */
+}
+/* Левая колонка: Список миров */
+.worlds {
+    flex: 1;
+}
+.worlds h3 {
+    font-size: 43px;
+    margin-bottom: 15px;
+    text-align: center;        /*Текст строго по центру */
+    font-weight: bold;         /* Жирный шрифт */
+    color: #5c2808;
+}
+/* Убираем стандартные точки у списка и отступ слева */
+.worlds ul {
+    list-style: none;          /* Убирает чёрные точки-маркеры */
+    padding: 0;                /* Убирает лишний отступ слева */
+    margin: 0;
+}
+.worlds li {
+    margin-bottom: 10px;       /* Расстояние между кнопками по вертикали */
+}
+.worlds a {
+    display: block;            /* Кнопка на всю ширину колонки */
+    text-align: center;        /* Выравнивает текст строго по центру кнопки */
+    background-color: #ff7518; /* Оранжевый фон кнопки */
+    color: #000000;            /* Цвет текста */
+    text-decoration: none;     /* Убирает подчёркивание */
+    padding: 10px 16px;        /* Внутренние отступы */
+    border-radius: 6px;        /* Скругление углов */
+    font-weight: 400;          /* Тонкий (обычный) шрифт вместо жирного bold */
+    font-size: 16px;
+    transition: all 0.2s;
+}
+/* Превращаем каждую ссылку мира в оранжевую прямоугольную кнопку */
+/* Эффект при наведении курсора на кнопку мира */
+.worlds a:hover {
+    background-color: #d95e0b; /* Становится чуть темнее при наведении */
+}
+/* Правая колонка: Что тут есть + картинка строго под текстом */
+.info-box {
+    flex: 1;                   /* Занимает правую половину */
+    display: flex;
+    flex-direction: column;    /* Главное правило: ставит картинку ПОД списком, а не сбоку */
+    align-items: flex-start;   /* Выравнивает текст и картинку по левому краю этой колонки */
+}
+.info-box ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;       /* Отступ от текста до картинки снизу */
+}
+.info-box .big-title {
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+.info-box li {
+    font-size: 18px;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+/* Картинка Кицунэко под списком */
+.fox-pic {
+    width: 100%;
+    max-width: 500px;          /* Ширина картинки (можно сделать больше или меньше) */
+    height: auto;
+    border-radius: 10px;
+}
+/*3. Ссылка на Проводника в самом низу */
+/* Чёрная полоса на всю ширину в самом низу */
+.bottom-link {
+    background-color: #000000; /* Чёрный фон */
+    text-align: center;        /* Кнопка строго по центру */
+    padding: 18px 10px;        /* Высота чёрной полосы сверху и снизу */
+    margin: 0;                 /* Убираем белые зазоры вокруг полосы */
+}
+/* Сама кнопка «Проводник (об авторе)» — точно как кнопки под баннером */
+.bottom-link a {
+    background-color: #ffffff; /* Белая кнопка */
+    color: #000000;            /* Чёрный текст */
+    text-decoration: none;     /* Убираем подчёркивание ссылки */
+    padding: 13px 500px;        /* Размер кнопки (высота и ширина) */
+    border-radius: 5px;        /* Скругление углов */
+    font-weight: bold;         /* Жирный шрифт */
+    display: inline-block;     /* Чтобы кнопка держала форму прямоугольника */
+    transition: all 0.2s;
+}
+/* Оранжевый цвет при наведении курсора (как у верхних кнопок) */
+.bottom-link a:hover {
+    background-color: #ff7518;
+    color: #6b310a;
+}
