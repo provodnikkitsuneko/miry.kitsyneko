@@ -19,19 +19,39 @@
     <a href="uslyshavshie.html">Услышавшие</a>
 </nav>
 <div class="world-banner">
+    <img src="images/baner.pmp.jpg">
     <h1>Песнь масок поляны 🌿(ПМП)🔥</h1>
-    </div>
+</div>
     <h2>(Это был самый первый мир, в котором побывала Кицунэко)</h2>
 <div class="split-block">
     <div class="left-gallery">
-        <!-- Сюда потом вставите <img> с артами героев -->
+        <div class="slider-container">
+            <div class="slides">
+                <img src="images/sasha.pmp.jpg" class="slide active" alt="Арт 1">
+                <img src="images/misha.pmp.jpg" class="slide" alt="Арт 2">
+                <img src="images/sonya.pmp.jpg" class="slide" alt="Арт 3">
+                <img src="images/kristina.pmp.jpg" class="slide" alt="Арт 4">
+                <img src="images/slava.pmp.jpg" class="slide" alt="Арт 5">
+                <img src="images/igor.pmp.jpg" class="slide" alt="Арт 6">
+                <img src="images/danil.pmp.jpg" class="slide" alt="Арт 7">
+                <img src="images/polina.pmp.jpg" class="slide" alt="Арт 8">
+                <img src="images/sveta.pmp.jpg" class="slide" alt="Арт 9">
+                <img src="images/artom.pmp.jpg" class="slide" alt="Арт 10">
+            </div>
+
+            <button class="prev-btn" onclick="changeSlide(this, -1)">❮</button>
+            <button class="next-btn" onclick="changeSlide(this, 1)">❯</button>
+
+            <!-- Исправили счётчик на 1 / 10 -->
+            <div class="slide-counter">1 / 10</div>
+        </div>
     </div>
 
     <div class="right-text">
         <p>
-    Обычное лето десяти друзей в деревне. Что может пойти не так? Как места, которые они знают с самого рождения, могут подкинуть сюрпризов и загадок?<br>
-    И вот лето превратилось сначала в ад, потом в обычную рутину. Теперь у них из рук: ветер, огонь, свет, лёд и много чего ещё. Какое-то странное существо даёт им задания, а взрослые и другие дети начинают о чём-то догадываться.<br>
-    Но всё это должно оставаться тайной. Тайным планом кого-то на заднем плане, в тени. Как друзья смогут справиться? Изменят ли они этот план?<br>
+            Обычное лето десяти друзей в деревне. Что может пойти не так? Как места, которые они знают с самого рождения, могут подкинуть сюрпризов и загадок?<br>
+            И вот лето превратилось сначала в ад, потом в обычную рутину. Теперь у них из рук: ветер, огонь, свет, лёд и много чего ещё. Какое-то странное существо даёт им задания, а взрослые и другие дети начинают о чём-то догадываться.<br>
+            Но всё это должно оставаться тайной. Тайным планом кого-то на заднем плане, в тени. Как друзья смогут справиться? Изменят ли они этот план?<br>
         </p>
     </div>
 </div>
@@ -95,4 +115,21 @@
 </details>
     <p>Дата рождения мира (не К, а автор): 6 апреля 2025 года (История родилась из случайной строки: «хоть скучно порой моя стихия огонь ты меня не тронь» из строки родилась песня из песни всё остальное)</p>
 </body>
+<script>
+function changeSlide(button, direction) {
+    const container = button.closest('.slider-container');
+    const slides = container.querySelectorAll('.slide');
+    const counter = container.querySelector('.slide-counter');
+
+    let currentIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+    slides[currentIndex].classList.remove('active');
+
+    let nextIndex = (currentIndex + direction + slides.length) % slides.length;
+    slides[nextIndex].classList.add('active');
+
+    if (counter) {
+        counter.textContent = `${nextIndex + 1} / ${slides.length}`;
+    }
+}
+</script>
 </html>
