@@ -1,0 +1,75 @@
+.song-block {
+    white-space: pre-wrap;
+    font-family: 'Courier New', Courier, monospace; /* Одинаковая ширина каждой буквы и пробела */
+    tab-size: 3;                                    /* Делает ширину Tab в браузере такой же, как в PyCharm */
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+/* Общий контейнер для всех песен на странице */
+.songs-container {
+    max-width: 1500px;           /* Ограничивает ширину колонки с песнями */
+    margin: 50px;          /* Ставит всю колонку ровно по центру экрана */
+    padding: 0 25px;            /* Делает отступ от левого и правого края на узких экранах */
+}
+
+/* Карточка каждой отдельной песни */
+.songs-container details {
+    background-color: #18181f;
+    color: #f2f2f2;
+    border-radius: 10px;
+    border-left: 6px solid #ff7518;
+    margin-bottom: 20px;        /* Расстояние между песнями в списке */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+/* Шапка песни (название и автор) */
+/* Светлая карточка каждой отдельной песни */
+.songs-container details {
+    background-color: #ffffff;          /* Чистый белый фон (или #f9f9fb для лёгкого оттенка) */
+    color: #212121;                     /* Тёмный читаемый текст */
+    border: 1px solid #e0e0e0;          /* Тонкая аккуратная серая рамка вокруг */
+    border-radius: 10px;                /* Скруглённые углы */
+    margin-bottom: 18px;                /* Расстояние между песнями */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); /* Едва заметная мягкая тень */
+    overflow: hidden;
+}
+
+/* Шапка песни (название и автор) */
+.songs-container summary {
+    padding: 16px 24px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #212121;
+    background-color: #f7f7f9;          /* Чуть заметный серый оттенок у заголовка */
+    cursor: pointer;
+    list-style: none;
+    line-height: 1.4;
+    transition: background-color 0.2s;
+}
+
+/* Лёгкая подсветка заголовка при наведении мышки */
+.songs-container summary:hover {
+    background-color: #eeeeef;
+}
+
+.songs-container summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Разделительная линия под заголовком, когда песня открыта */
+.songs-container details[open] summary {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Абзацы внутри открытой песни */
+.song-block {
+    white-space: pre-wrap;
+    font-family: 'Courier New', Courier, monospace;
+    tab-size: 4;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 0 35px;            /* Внутренний отступ слева и справа внутри самой карточки */
+    margin: 20px 0;
+}
