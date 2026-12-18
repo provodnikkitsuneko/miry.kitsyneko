@@ -23,9 +23,29 @@
     <h2>(Это был второй мир, в котором побывала Кицунэко)</h2>
 <div class="split-block">
     <div class="left-gallery">
-        <!-- Сюда потом вставите <img> с артами героев -->
+        <div class="slider-container">
+            <div class="slides">
+                <img src="images/CO3DATEJ7I.-GNZ.jpe" class="slide active" alt="Арт 1">
+                <img src="images/KOD-GNZ.jpe" class="slide" alt="Арт 2">
+                <img src="images/J7USA-GNZ.jpe" class="slide" alt="Арт 3">
+                <img src="images/WEHOK-GNZ.jpe" class="slide" alt="Арт 4">
+                <img src="images/KOT-GNZ.jpe" class="slide" alt="Арт 5">
+                <img src="images/KOWKA-GNZ.jpe" class="slide" alt="Арт 6">
+                <img src="images/MEDBEDI.-GNZ.jpe" class="slide" alt="Арт 7">
+                <img src="images/3ANKA-GNZ.jpe" class="slide" alt="Арт 8">
+                <img src="images/MARCUS-GNZ.jpe" class="slide" alt="Арт 9">
+                <img src="images/FANPOS-GNZ.jpe" class="slide" alt="Арт 10">
+                <img src="images/ELION-GNZ.jpe" class="slide" alt="Арт 11">
+                <img src="images/XEIZL-GNZ.jpe" class="slide" alt="Арт 12">
+                <img src="images/ZORIN-GNZ.jpe" class="slide" alt="Арт 13">
+                <img src="images/LYKS-GNZ.jpe" class="slide" alt="Арт 14">
+                <img src="images/FROST-GNZ.jpe" class="slide" alt="Арт 15">
+                <img src="images/NEXUS-GNZ.jpe" class="slide" alt="Арт 16">
+            </div>
+            <button class="prev-btn" onclick="changeSlide(this, -1)">❮</button>
+            <button class="next-btn" onclick="changeSlide(this, 1)">❯</button>
     </div>
-
+</div>
     <div class="right-text">
     <p>
 Они — супергерои в идеальном мире. У них есть магия, "звериные" тела и мудрый наставник, который создал для них всё.<br>
@@ -93,4 +113,21 @@
 </details>
     <p>Дата рождения мира (не К, а автор): лето 2024 (Чтобы развлечь младшего брата, но получилась совсем не детская история...)</p>
 </body>
+<script>
+function changeSlide(button, direction) {
+    const container = button.closest('.slider-container');
+    const slides = container.querySelectorAll('.slide');
+    const counter = container.querySelector('.slide-counter');
+
+    let currentIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+    slides[currentIndex].classList.remove('active');
+
+    let nextIndex = (currentIndex + direction + slides.length) % slides.length;
+    slides[nextIndex].classList.add('active');
+
+    if (counter) {
+        counter.textContent = `${nextIndex + 1} / ${slides.length}`;
+    }
+}
+</script>
 </html>
