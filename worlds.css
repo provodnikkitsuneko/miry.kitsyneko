@@ -18,7 +18,7 @@ body {
 }
 
 .world-banner img {
-    position: absolute; /* Вырываем картинку из потока */
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
@@ -30,13 +30,7 @@ body {
 
 .world-banner h1 {
     position: relative;
-    z-index: 2; /* Поднимаем текст поверх картинки */
-    color: #f2f2f2;
-    text-align: center;
-}
-
-.world-banner h1 {
-    position: absolute;
+    z-index: 2;
     color: #ffffff;
     font-size: 44px;
     text-align: center;
@@ -55,66 +49,30 @@ body {
 }
 
 .left-gallery {
-    width: 280px;           /* Задаём точную ширину колонки под ваш квадрат */
-    flex-shrink: 0;         /* Запрещаем колонке сжиматься или растягиваться */
+    width: 280px;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.slider-container {
-    position: relative;
-    width: 100%;            /* Растягивается ровно на 280px родителя */
-    aspect-ratio: 1 / 1;
-    border-radius: 12px;
-    overflow: hidden;
-    background-color: #18181f;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-}
-
-
-@media (max-width: 750px) {
-    .split-block {
-        flex-direction: column;
-    }
-}
-/* Сам блок Плейлиста (заметная карточка с тёмной или светлой темой) */
-details {
-    max-width: 1150px;               /* Выравниваем по ширине остальных блоков на странице */
-    margin: 30px auto;               /* Отступы сверху/снизу и расположение по центру */
-    background-color: #18181f;       /* Глубокий тёмный фон (как музыкальный плеер) */
-    color: #f2f2f2;                  /* Светлый текст песен внутри */
-    border-radius: 10px;             /* Скруглённые углы */
-    border-left: 6px solid #ff7518;  /* Яркая фирменная оранжевая полоса слева */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); /* Лёгкая объёмная тень */
-    overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-/* Лёгкий подъём карточки при наведении мышки */
-details:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 117, 24, 0.25); /* Тёплое оранжевое свечение */
-
-}
+/* Галерея (адаптируется под любую форму картинок без обрезания) */
 .slider-container {
     position: relative;
     width: 100%;
-    max-width: 280px;       /* ВОТ ЭТА СТРОЧКА: уменьшает квадрат до 280x280 пикселей */
-    margin: 0;
-    aspect-ratio: 1 / 1;    /* Сохраняет форму ровного квадрата */
     border-radius: 12px;
     overflow: hidden;
     background-color: #18181f;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
-
 
 .slide {
     display: none;
     width: 100%;
-    height: 100%;           /* Картинка занимает весь квадрат целиком */
-    object-fit: cover;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+    margin: 0 auto;
 }
 
 .slide.active {
@@ -159,47 +117,66 @@ details:hover {
     font-size: 13px;
 }
 
-/* Заголовок-кнопка «Плейлист» */
+@media (max-width: 750px) {
+    .split-block {
+        flex-direction: column;
+    }
+}
+
+/* Блок Плейлиста */
+details {
+    max-width: 1150px;
+    margin: 30px auto;
+    background-color: #18181f;
+    color: #f2f2f2;
+    border-radius: 10px;
+    border-left: 6px solid #ff7518;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+details:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 117, 24, 0.25);
+}
+
 summary {
     padding: 18px 25px;
     font-size: 20px;
     font-weight: bold;
     color: #ffffff;
     cursor: pointer;
-    list-style: none;                /* Убираем стандартную скучную стрелку браузера */
+    list-style: none;
     display: flex;
-    justify-content: space-between;  /* Текст слева, наша иконка справа */
+    justify-content: space-between;
     align-items: center;
 }
 
-/* Убираем стандартную стрелку в Chrome/Safari */
 summary::-webkit-details-marker {
     display: none;
 }
 
-/* Добавляем свою необычную иконку ноты и стрелочки справа */
 summary::after {
     content: "🎵 Развернуть ▾";
     font-size: 15px;
     font-weight: normal;
-    color: #ff7518;                  /* Оранжевая подсказка справа */
+    color: #ff7518;
     background-color: rgba(255, 117, 24, 0.12);
     padding: 6px 14px;
     border-radius: 20px;
     transition: background-color 0.2s;
 }
 
-/* Меняем надпись справа, когда плейлист уже открыт */
 details[open] summary::after {
     content: "🎵 Свернуть ▴";
 }
 
-/* Разделительная линия и текст песен внутри открытого плейлиста */
 details p {
     padding: 20px 25px 25px 25px;
     margin: 0;
-    border-top: 1px solid #2e2e3a;   /* Тонкая линия под заголовком */
+    border-top: 1px solid #2e2e3a;
     font-size: 16px;
-    line-height: 1.8;                /* Увеличенный интервал между названиями треков */
+    line-height: 1.8;
     color: #e0e0e0;
 }
