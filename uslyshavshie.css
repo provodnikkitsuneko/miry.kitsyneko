@@ -1,0 +1,116 @@
+body {
+    background-color: #ffffff;
+    color: #212121;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.page-container {
+    max-width: 1000px;
+    margin: 30px auto 60px auto;
+    padding: 0 25px;
+}
+
+.page-container h3 {
+    font-size: 24px;
+    color: #18181f;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ff7518;
+    padding-bottom: 6px;
+    display: inline-block;
+}
+
+.page-container p {
+    font-size: 17px;
+    line-height: 1.75;
+    margin-bottom: 20px;
+}
+
+.intro-row {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin: 20px 0 30px 0;
+}
+
+.intro-img {
+    width: 340px;
+    height: auto;
+    border-radius: 12px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.intro-text {
+    flex: 1;
+}
+
+.intro-text h3 {
+    margin-top: 0;
+}
+
+.rules-list {
+    background-color: #f7f7f9;
+    padding: 25px 30px 25px 45px;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    border-left: 5px solid #ff7518;
+    margin: 20px 0 35px 0;
+}
+
+.rules-list li {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    color: #212121;
+}
+
+.rules-list li:last-child {
+    margin-bottom: 0;
+}
+
+.two-sides {
+    display: flex;
+    gap: 25px;
+    margin: 20px 0 30px 0;
+}
+
+.side-card {
+    flex: 1;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background-color: #f7f7f9;
+    border: 1px solid #e0e0e0;
+}
+
+.side-card h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.lisa-card  { border-top: 5px solid #ff7518; }
+.vasya-card { border-top: 5px solid #5c9ce6; }
+
+.formula-highlight {
+    font-size: 21px !important;
+    font-weight: bold;
+    color: #18181f;
+    background-color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px dashed #ff7518;
+    text-align: center;
+    margin: 10px 0 15px 0 !important;
+}
+
+@media (max-width: 750px) {
+    .intro-row, .two-sides {
+        flex-direction: column;
+    }
+    .intro-img {
+        width: 100%;
+    }
+}
