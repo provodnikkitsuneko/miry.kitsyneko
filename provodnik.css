@@ -202,3 +202,125 @@ body {
     font-size: 16px;
     line-height: 1.7;
 }
+
+
+/* Заголовки разделов внутри страницы Лора */
+.page-container h3 {
+    font-size: 24px;
+    color: #18181f;
+    margin-top: 40px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #ff7518;
+    padding-bottom: 6px;
+    display: inline-block;
+}
+
+/* Таблица персонажей и компаньонов */
+.table-wrapper {
+    overflow-x: auto; /* Чтобы на телефоне таблица удобно прокручивалась */
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.lore-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    font-size: 16px;
+}
+
+.lore-table th {
+    background-color: #18181f;
+    color: #ffffff;
+    text-align: left;
+    padding: 14px 18px;
+    border-bottom: 3px solid #ff7518;
+}
+
+.lore-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #e6e6e6;
+    vertical-align: top;
+    line-height: 1.55;
+}
+
+.lore-table tr:nth-child(even) {
+    background-color: #f9f9fb;
+}
+
+/* Две карточки: Вася и Лиса */
+.two-sides {
+    display: flex;
+    gap: 25px;
+    margin: 20px 0 30px 0;
+}
+
+.side-card {
+    flex: 1;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background-color: #f7f7f9;
+    border: 1px solid #e0e0e0;
+}
+
+.side-card h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.vasya-card { border-top: 5px solid #5c9ce6; }
+.lisa-card  { border-top: 5px solid #ff7518; }
+
+/* Блок с подписью-ушками */
+.signature-block {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background-color: #f7f7f9;
+    padding: 20px 25px;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    margin-top: 15px;
+}
+
+.signature-block img {
+    width: 150px;
+    height: auto;
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #dcdcdc;
+}
+
+.signature-legend p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+@media (max-width: 750px) {
+    .two-sides, .signature-block {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* Картинки персонажей в таблице Лора (формат 3:4) */
+.lore-avatar {
+    width: 170px;                /* Ширина портрета */
+    height: 230px;              /* Высота строго под пропорции 3:4 */
+    object-fit: cover;          /* Аккуратно заполняет рамку без искажений */
+    object-position: top;       /* Держит фокус на голове/верхней части, если арт чуть длиннее */
+    border-radius: 5px;
+    display: block;
+    background-color: #18181f;
+}
+
+
+/* Узкая первая колонка строго под размер картинки */
+.lore-table th:first-child,
+.lore-table td:first-child {
+    width: 90px;
+    text-align: center;
+}
