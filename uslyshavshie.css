@@ -38,7 +38,7 @@ body {
 .intro-img {
     width: 340px;
     height: auto;
-    border-radius: 12px;
+    border-radius: 0;           /* Прямые острые углы у картинки */
     flex-shrink: 0;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
