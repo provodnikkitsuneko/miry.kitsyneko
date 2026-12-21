@@ -27,7 +27,17 @@
 <h2>(Это не совсем отдельный мир... Это помощники К)</h2>
     <div class="split-block">
     <div class="left-gallery">
-        <!-- Сюда потом вставите <img> с артами героев -->
+        <div class="slider-container">
+            <div class="slides">
+                <img src="images/author.xzt.jpg" class="slide active" alt="Автор">
+                <img src="images/poet.xzt.jpg" class="slide active" alt="Поэт">
+                <img src="images/playwright.xzt.jpg" class="slide active" alt="Драматург">
+                <img src="images/skazitel.xzt.jpg" class="slide active" alt="Сказитель">
+            </div>
+            <button class="prev-btn" onclick="changeSlide(this, -1)">❮</button>
+            <button class="next-btn" onclick="changeSlide(this, 1)">❯</button>
+        </div>
+    </div>
     </div>
 
     <div class="right-text">
@@ -97,4 +107,21 @@
 </details>
     <h2>Дата рождения мира (не К, а автор): 07.04.2026 примерно 16:00 (пребирая аккорды и бои получилась мелодия, а после... всё с ложилось в одно и в аккордах я услышала не просто звук, а персонажей)</h2>
 </body>
+<script>
+function changeSlide(button, direction) {
+    const container = button.closest('.slider-container');
+    const slides = container.querySelectorAll('.slide');
+    const counter = container.querySelector('.slide-counter');
+
+    let currentIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+    slides[currentIndex].classList.remove('active');
+
+    let nextIndex = (currentIndex + direction + slides.length) % slides.length;
+    slides[nextIndex].classList.add('active');
+
+    if (counter) {
+        counter.textContent = `${nextIndex + 1} / ${slides.length}`;
+    }
+}
+</script>
 </html>

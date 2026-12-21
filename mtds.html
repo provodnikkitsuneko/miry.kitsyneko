@@ -24,7 +24,19 @@
     <h2>(Это был третий мир, в котором побывала Кицунэко)</h2>
 <div class="split-block">
     <div class="left-gallery">
-        <!-- Сюда потом вставите <img> с артами героев -->
+        <div class="slider-container">
+            <div class="slides">
+                <img src="images/acniti.mtds.jpg" class="slide active" alt="Акнити">
+                <img src="images/lactis.mtds.jpg" class="slide active" alt="Лактис">
+                <img src="images/vyfi.mtds.jpg" class="slide active" alt="Вуфи">
+                <img src="images/myvar.mtds.jpg" class="slide active" alt="Мувар">
+                <img src="images/sarp.mtds.jpg" class="slide active" alt="Сарп">
+                <img src="images/kamit.mtds.jpg" class="slide active" alt="Камит">
+                <img src="images/gond.mtds.jpg" class="slide active" alt="Жонд">
+            </div>
+            <button class="prev-btn" onclick="changeSlide(this, -1)">❮</button>
+            <button class="next-btn" onclick="changeSlide(this, 1)">❯</button>
+        </div>
     </div>
 
     <div class="right-text">
@@ -86,4 +98,21 @@
 </div>
 
 </body>
+<script>
+function changeSlide(button, direction) {
+    const container = button.closest('.slider-container');
+    const slides = container.querySelectorAll('.slide');
+    const counter = container.querySelector('.slide-counter');
+
+    let currentIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+    slides[currentIndex].classList.remove('active');
+
+    let nextIndex = (currentIndex + direction + slides.length) % slides.length;
+    slides[nextIndex].classList.add('active');
+
+    if (counter) {
+        counter.textContent = `${nextIndex + 1} / ${slides.length}`;
+    }
+}
+</script>
 </html>
