@@ -45,13 +45,13 @@ nav a:hover {
     display: flex;
     flex-wrap: wrap;           /* Перенос на новую строку, если не влезают на узком экране */
     justify-content: center;   /* Кнопки по центру */
-    gap: 50px;                 /* Расстояние между кнопками */
+    gap: 30px;                 /* Расстояние между кнопками */
 }
 .buttons a {
     background-color: #ffffff; /* Белый цвет кнопки */
     color: #000000;            /* Чёрный цвет текста */
     text-decoration: none;     /* Убираем стандартное подчёркивание ссылки */
-    padding: 13px 50px;        /* Высота и ширина кнопки вокруг текста */
+    padding: 10px 40px;        /* Высота и ширина кнопки вокруг текста */
     border-radius: 5px;        /* Скругление углов */
     font-weight: bold;         /* Жирный шрифт */
     display: inline-block;
@@ -173,4 +173,65 @@ img {
 .bottom-link a:hover {
     background-color: #ff7518;
     color: #6b310a;
+}
+
+@media (max-width: 768px) {
+    nav {
+        justify-content: center;
+        padding: 12px 10px;
+        gap: 10px 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    h2 {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    .buttons {
+        gap: 12px;
+        padding: 12px 10px;
+    }
+
+    .buttons a {
+        padding: 10px 20px;
+        font-size: 14px;
+        flex: 1 1 130px; /* Кнопки аккуратно выстраиваются в 2 столбца на телефоне */
+        text-align: center;
+    }
+
+    /* Ставим «Список миров» и «Что тут есть?» друг под другом */
+    .middle-section {
+        flex-direction: column;
+        gap: 30px;
+        margin: 20px auto;
+    }
+
+    .worlds, .info-box {
+        width: 100%;
+    }
+
+    .worlds h3 {
+        font-size: 30px;
+    }
+
+    .info-box .big-title {
+        font-size: 24px;
+    }
+
+    .info-box li {
+        font-size: 16px;
+    }
+
+    .fox-pic {
+        max-width: 100%;
+    }
+
+    .bottom-link a {
+        width: 100%;
+        padding: 12px 15px;
+    }
 }
