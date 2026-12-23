@@ -1,0 +1,32 @@
+.worlds {
+    max-width: 1500px;          /* Задаём желаемую ширину кнопок (можно менять от 300px до 600px) */
+    margin: 30px auto;         /* Ставим весь столбик кнопок ровно по центру экрана */
+    padding: 0 20px;           /* Отступ по бокам для телефонов */
+}
+
+.worlds ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.worlds li {
+    margin-bottom: 10px;
+}
+
+.worlds a {
+    display: block;            /* Растягивает кнопку строго на 450px родителя, а не на весь экран */
+    text-align: center;
+    background-color: #ff7518;
+    color: #000000;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 400;
+    font-size: 16px;
+    transition: all 0.2s;
+}
+
+.worlds a:hover {
+    background-color: #d95e0b;
+}
