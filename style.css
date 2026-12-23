@@ -45,13 +45,13 @@ nav a:hover {
     display: flex;
     flex-wrap: wrap;           /* Перенос на новую строку, если не влезают на узком экране */
     justify-content: center;   /* Кнопки по центру */
-    gap: 30px;                 /* Расстояние между кнопками */
+    gap: 28px;                 /* Расстояние между кнопками */
 }
 .buttons a {
     background-color: #ffffff; /* Белый цвет кнопки */
     color: #000000;            /* Чёрный цвет текста */
     text-decoration: none;     /* Убираем стандартное подчёркивание ссылки */
-    padding: 10px 40px;        /* Высота и ширина кнопки вокруг текста */
+    padding: 10px 35px;        /* Высота и ширина кнопки вокруг текста */
     border-radius: 5px;        /* Скругление углов */
     font-weight: bold;         /* Жирный шрифт */
     display: inline-block;
