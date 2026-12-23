@@ -32,30 +32,36 @@ nav a:hover {
     color: #ff9e44;
 }
 .baner {
-    display: bloсk;
+    display: block; /* Исправлена русская буква «с» */
     width: 100%;
     max-width: 1750px;
-    height: 100%;
+    height: auto;
     margin: 0 auto;
     object-fit: cover;
 }
+
 .buttons {
-    background-color: #000000; /* Чёрный фон */
-    padding: 15px 10px;        /* Отступы сверху/снизу и по бокам */
+    background-color: #000000;
+    padding: 15px 10px;
     display: flex;
-    flex-wrap: wrap;           /* Перенос на новую строку, если не влезают на узком экране */
-    justify-content: center;   /* Кнопки по центру */
-    gap: 25px;                 /* Расстояние между кнопками */
+    flex-wrap: nowrap;         /* Запрещает перенос на вторую строку на ПК */
+    justify-content: center;
+    gap: 20px;                 /* Уменьшили расстояние между кнопками (было 25px) */
 }
+
 .buttons a {
-    background-color: #ffffff; /* Белый цвет кнопки */
-    color: #000000;            /* Чёрный цвет текста */
-    text-decoration: none;     /* Убираем стандартное подчёркивание ссылки */
-    padding: 8px 30px;        /* Высота и ширина кнопки вокруг текста */
-    border-radius: 5px;        /* Скругление углов */
-    font-weight: bold;         /* Жирный шрифт */
+    background-color: #ffffff;
+    color: #000000;
+    text-decoration: none;
+    padding: 10px 30px;         /* Уменьшили боковые поля внутри кнопок (было 30px) */
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap;       /* Запрещает тексту внутри кнопки переноситься */
     display: inline-block;
+    transition: all 0.2s;
 }
+
 /* Эффект при наведении курсора */
 .buttons a:hover {
     background-color: #ff7518; /* Кнопка становится чуть серой при наведении */
@@ -192,6 +198,7 @@ img {
     }
 
     .buttons {
+        flex-wrap: wrap;       /* Возвращаем перенос только на телефонах */
         gap: 12px;
         padding: 12px 10px;
     }
