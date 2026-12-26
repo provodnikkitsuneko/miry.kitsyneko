@@ -40,6 +40,11 @@ nav a:hover {
     object-fit: cover;
 }
 
+h1 {
+    text-align: center;
+    margin: 25px 0 15px 0; /* Красивые отступы сверху и снизу (можно менять) */
+}
+
 .buttons {
     background-color: #000000;
     padding: 15px 10px;
@@ -181,6 +186,184 @@ img {
     color: #6b310a;
 }
 
+
+/* ============================================================
+   КАРТА-СОЗВЕЗДИЕ ПОРТАЛОВ (чистый вариант)
+   ============================================================ */
+
+/* Секция на всю ширину, без фона */
+.portal-section {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    padding: 0 20px 40px;
+    box-sizing: border-box;
+    background: #ffffff;        /* Просто белый фон, как у body */
+}
+
+/* Карта — без фона, без декоративной пыли */
+.portal-map {
+    position: relative;
+    width: 100%;
+    max-width: 1900px;
+    height: 1250px;
+    margin: 0 auto;
+    background: transparent;    /* Никакого градиента и подложки */
+    border-radius: 0;
+    box-shadow: none;           /* Убираем внутреннюю тень */
+    overflow: hidden;
+}
+
+/* Убираем декоративную звёздную пыль (::before) */
+.portal-map::before {
+    display: none;
+}
+
+/* Обёртка портала (ссылка) */
+.portal {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    width: 190px;
+    height: 110px;
+    text-decoration: none;
+    z-index: 2;
+    display: block;
+    cursor: pointer;
+}
+
+/* ----- ПОРТАЛ: туманный овал, БЕЗ анимаций ----- */
+.portal-ellipse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at center,
+            #ffffff 0%,
+            #f4f8ff 30%,
+            #d6e4f0 50%,
+            #aebfd2 68%,
+            rgba(170, 190, 210, 0.35) 80%,
+            transparent 92%);
+    border: none;
+    box-shadow:
+        0 0 20px 5px rgba(190, 210, 235, 0.65),
+        inset 0 0 25px 8px rgba(255, 255, 255, 0.95);
+    filter: blur(0.4px);
+    transition: box-shadow 0.4s ease, filter 0.4s ease; /* только мягкое усиление тени при клике */
+    overflow: visible;
+}
+
+/* Внешняя дымка — статичная, без пульсации */
+.portal-ellipse::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at center,
+            transparent 52%,
+            rgba(180, 200, 220, 0.35) 68%,
+            rgba(150, 175, 200, 0.18) 80%,
+            transparent 92%);
+    filter: blur(6px);
+    pointer-events: none;
+    /* animation: portalPulse — УБРАНО */
+}
+
+/* Внутреннее кольцо — СТАТИЧНОЕ, без вращения */
+.portal-ring {
+    position: absolute;
+    inset: 16px 30px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(160, 185, 210, 0.55);
+    pointer-events: none;
+    /* animation: spin — УБРАНО */
+}
+
+/* Надпись ПОД порталом */
+.portal-label {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5c2808;
+    line-height: 1.25;
+    transition: color 0.3s ease;
+    pointer-events: none;
+}
+
+/* ----- Кицунэко: появляется СПРАВА, НЕ двигает портал ----- */
+.portal-fox {
+    position: absolute;
+    right: -28px;
+    top: 50%;
+    transform: translate(20px, -50%);
+    font-size: 46px;
+    opacity: 0;
+    filter: drop-shadow(0 0 8px rgba(255, 200, 120, 0.7));
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Hover: ТОЛЬКО появляется Кицунэко. Порталы не масштабируются и не сияют оранжевым! */
+.portal:hover .portal-fox {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+/* Убираем любые изменения портала при hover (нет scale, нет оранжевого свечения) */
+.portal:hover .portal-ellipse,
+.portal:hover .portal-ring,
+.portal:hover .portal-label {
+    /* ничего не меняем */
+}
+
+/* ----- Клик: Кицунэко растворяется в тумане портала ----- */
+.portal.entering .portal-fox {
+    opacity: 0;
+    transform: translate(-60px, -50%) scale(0.4);
+    filter: drop-shadow(0 0 15px #d6e4f0) blur(2px);
+    transition: all 0.55s ease;
+}
+/* Портал при клике слегка усиливает туман (не оранжевый, а бело-голубой) */
+.portal.entering .portal-ellipse {
+    box-shadow:
+        0 0 45px 14px rgba(220, 235, 255, 0.95),
+        inset 0 0 40px 14px rgba(255, 255, 255, 1);
+    transition: box-shadow 0.55s ease;
+}
+
+/* SVG-линии созвездия (между порталами) */
+.portal-lines {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+.portal-lines path {
+    fill: none;
+    stroke: #c9a45c;
+    stroke-width: 2;
+    stroke-dasharray: 6 9;
+    stroke-linecap: round;
+    opacity: 0.7;
+    animation: dash 45s linear infinite; /* линии-созвездия между порталами можно оставить анимированными — они снаружи */
+}
+@keyframes dash {
+    to { stroke-dashoffset: -1000; }
+}
+
+
 @media (max-width: 768px) {
     nav {
         justify-content: center;
@@ -241,4 +424,9 @@ img {
         width: 100%;
         padding: 12px 15px;
     }
+
+    .portal-map { height: 1600px; }
+    .portal { width: 130px; height: 76px; }
+    .portal-label { width: 140px; font-size: 10px; }
+    .portal-fox { font-size: 32px; right: -18px; }
 }
