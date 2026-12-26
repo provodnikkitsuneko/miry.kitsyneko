@@ -11,8 +11,8 @@ body {
 }
 
 .page-container {
-    max-width: 1000px;
-    margin: 30px auto 60px auto;
+    max-width: 1500px;          /* ВОТ ЭТА ЦИФРА: отвечает за ширину колонки по центру */
+    margin: 30px auto 60px auto; /* Слово auto ставит блок ровно посередине */
     padding: 0 20px;
 }
 
@@ -29,7 +29,7 @@ body {
 }
 
 .char-accordion:hover {
-    box-shadow: 0 6px 18px rgba(255, 117, 24, 0.18);
+    box-shadow: 0 6px 20px var(--theme-light, rgba(255, 117, 24, 0.18));
 }
 
 /* Шапка карточки (то, что видно в закрытом виде) */
