@@ -88,7 +88,7 @@ body {
 
 .char-accordion[open] .char-summary {
     border-bottom: 1px solid #e0e0e0;
-    background-color: #fffaf5;
+    background-color: var(--theme-light);
 }
 
 .char-accordion[open] .char-summary::after {
@@ -174,8 +174,8 @@ body {
 }
 
 .light-box {
-    background-color: #fffaf5;
-    border: 1px solid #ffd8b8;
+    background-color: solid var(--theme-color);
+    border: 1px solid var(--theme-color);
 }
 
 .shadow-box {
