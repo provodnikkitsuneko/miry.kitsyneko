@@ -1,23 +1,26 @@
-/* Базовые настройки страницы */
+/* ===== БАЗА ===== */
 body {
     margin: 0;
     font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    background-color: #ffffff; /* Тёмный фон (можно поменять на белый #ffffff) */
-    color: #212121;            /* Цвет текста (если фон белый, поставьте #212121) */
+    background: #ffffff;
+    color: #212121;
     line-height: 1.6;
 }
-/* 1. Верхнее меню навигации (как шапка Google Сайтов) */
+h1, h2, h3, p, ul { margin: 0; }
+img { display: block; }
+
+/* ===== НАВИГАЦИЯ ===== */
 nav {
     width: 100%;
     box-sizing: border-box;
-    background-color: #000000;
+    background: #000;
     padding: 15px 25px;
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end; /* Ссылки справа, как в Google Sites */
+    justify-content: flex-end;
     gap: 20px;
     border-bottom: 1px solid #2e2e3a;
-    position: sticky;          /* Меню прилипает к верху при прокрутке */
+    position: sticky;
     top: 0;
     z-index: 100;
 }
@@ -28,201 +31,95 @@ nav a {
     font-weight: 500;
     transition: color 0.2s;
 }
-nav a:hover {
-    color: #ff9e44;
-}
+nav a:hover { color: #ff9e44; }
+
+/* ===== БАННЕР И КНОПКИ ===== */
 .baner {
-    display: block; /* Исправлена русская буква «с» */
+    display: block;
     width: 100%;
     max-width: 1750px;
     height: auto;
     margin: 0 auto;
     object-fit: cover;
 }
-
-h1 {
-    text-align: center;
-    margin: 25px 0 15px 0; /* Красивые отступы сверху и снизу (можно менять) */
-}
-
 .buttons {
-    background-color: #000000;
+    background: #000;
     padding: 15px 10px;
     display: flex;
-    flex-wrap: nowrap;         /* Запрещает перенос на вторую строку на ПК */
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 20px;                 /* Уменьшили расстояние между кнопками (было 25px) */
+    gap: 20px;
 }
-
 .buttons a {
-    background-color: #ffffff;
-    color: #000000;
+    background: #fff;
+    color: #000;
     text-decoration: none;
-    padding: 10px 30px;         /* Уменьшили боковые поля внутри кнопок (было 30px) */
+    padding: 10px 30px;
     border-radius: 5px;
     font-weight: bold;
     font-size: 14px;
-    white-space: nowrap;       /* Запрещает тексту внутри кнопки переноситься */
+    white-space: nowrap;
     display: inline-block;
     transition: all 0.2s;
 }
-
-/* Эффект при наведении курсора */
 .buttons a:hover {
-    background-color: #ff7518; /* Кнопка становится чуть серой при наведении */
+    background: #ff7518;
     color: #6b310a;
 }
+
+/* ===== ЗАГОЛОВОК H2 ===== */
 h2 {
-    text-align: center;        /* Выравнивает текст строго по центру */
-    font-style: italic;        /* Делает текст наклонным (курсивом) */
-    background-color: #f2f2f2;
-    font-weight: 250;          /* Тонкий (обычный) шрифт вместо жирного bold */
+    text-align: center;
+    font-style: italic;
+    background: #f2f2f2;
+    font-weight: 250;
     font-size: 20px;
 }
-h1, h2, h3, p, ul {
-    margin: 0;                 /* Убирает все белые зазоры сверху и снизу */
-}
-img {
-    display: block;            /* Убирает белую полоску под картинками */
-}
-/* Общий блок по центру: ставит «Список миров» слева, а «Что тут есть?» справа */
-.middle-section {
-    max-width: 1200px;         /* Ограничиваем общую ширину и ставим всю конструкцию по центру */
-    margin: 27px auto;         /* Отступы сверху/снизу и центрирование по горизонтали */
-    padding: 0 20px;
-    display: flex;             /* Ставим левую и правую колонки рядом */
-    justify-content: center;   /* Выравниваем обе колонки по центру страницы */
-    align-items: flex-start;   /* Выравниваем обе колонки по верхнему краю */
-    gap: 43px;                 /* Расстояние между левой и правой колонками */
-}
-/* Левая колонка: Список миров */
-.worlds {
-    flex: 1;
-}
-.worlds h3 {
-    font-size: 43px;
-    margin-bottom: 15px;
-    text-align: center;        /*Текст строго по центру */
-    font-weight: bold;         /* Жирный шрифт */
-    color: #5c2808;
-}
-/* Убираем стандартные точки у списка и отступ слева */
-.worlds ul {
-    list-style: none;          /* Убирает чёрные точки-маркеры */
-    padding: 0;                /* Убирает лишний отступ слева */
+
+/* ===== ПОДВАЛ ===== */
+.bottom-link {
+    background: #000;
+    text-align: center;
+    padding: 18px 10px;
     margin: 0;
 }
-.worlds li {
-    margin-bottom: 10px;       /* Расстояние между кнопками по вертикали */
-}
-.worlds a {
-    display: block;            /* Кнопка на всю ширину колонки */
-    text-align: center;        /* Выравнивает текст строго по центру кнопки */
-    background-color: #ff7518; /* Оранжевый фон кнопки */
-    color: #000000;            /* Цвет текста */
-    text-decoration: none;     /* Убирает подчёркивание */
-    padding: 10px 16px;        /* Внутренние отступы */
-    border-radius: 6px;        /* Скругление углов */
-    font-weight: 400;          /* Тонкий (обычный) шрифт вместо жирного bold */
-    font-size: 16px;
-    transition: all 0.2s;
-}
-/* Превращаем каждую ссылку мира в оранжевую прямоугольную кнопку */
-/* Эффект при наведении курсора на кнопку мира */
-.worlds a:hover {
-    background-color: #d95e0b; /* Становится чуть темнее при наведении */
-}
-/* Правая колонка: Что тут есть + картинка строго под текстом */
-.info-box {
-    flex: 1;                   /* Занимает правую половину */
-    display: flex;
-    flex-direction: column;    /* Главное правило: ставит картинку ПОД списком, а не сбоку */
-    align-items: flex-start;   /* Выравнивает текст и картинку по левому краю этой колонки */
-}
-.info-box ul {
-    list-style: none;
-    padding: 0;
-    margin-bottom: 25px;       /* Отступ от текста до картинки снизу */
-}
-.info-box .big-title {
-    font-size: 30px;
-    font-weight: 500;
-    margin-bottom: 15px;
-}
-.info-box li {
-    font-size: 18px;
-    font-weight: 300;
-    margin-bottom: 10px;
-}
-/* Картинка Кицунэко под списком */
-.fox-pic {
-    width: 100%;
-    max-width: 500px;          /* Ширина картинки (можно сделать больше или меньше) */
-    height: auto;
-    border-radius: 10px;
-}
-/*3. Ссылка на Проводника в самом низу */
-/* Чёрная полоса на всю ширину в самом низу */
-.bottom-link {
-    background-color: #000000; /* Чёрный фон */
-    text-align: center;        /* Кнопка строго по центру */
-    padding: 18px 10px;        /* Высота чёрной полосы сверху и снизу */
-    margin: 0;                 /* Убираем белые зазоры вокруг полосы */
-}
-/* Сама кнопка «Проводник (об авторе)» — точно как кнопки под баннером */
 .bottom-link a {
-    background-color: #ffffff; /* Белая кнопка */
-    color: #000000;            /* Чёрный текст */
-    text-decoration: none;     /* Убираем подчёркивание ссылки */
-    padding: 13px 500px;        /* Размер кнопки (высота и ширина) */
-    border-radius: 5px;        /* Скругление углов */
-    font-weight: bold;         /* Жирный шрифт */
-    display: inline-block;     /* Чтобы кнопка держала форму прямоугольника */
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    padding: 13px 500px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
     transition: all 0.2s;
 }
-/* Оранжевый цвет при наведении курсора (как у верхних кнопок) */
 .bottom-link a:hover {
-    background-color: #ff7518;
+    background: #ff7518;
     color: #6b310a;
 }
 
-
 /* ============================================================
-   КАРТА-СОЗВЕЗДИЕ ПОРТАЛОВ (чистый вариант)
+   КАРТА-СОЗВЕЗДИЕ ПОРТАЛОВ
    ============================================================ */
-
-/* Секция на всю ширину, без фона */
 .portal-section {
     width: 100vw;
     position: relative;
     left: 50%;
-    right: 50%;
     margin-left: -50vw;
-    margin-right: -50vw;
     padding: 0 20px 40px;
     box-sizing: border-box;
-    background: #ffffff;        /* Просто белый фон, как у body */
+    background: #fff;
 }
-
-/* Карта — без фона, без декоративной пыли */
 .portal-map {
     position: relative;
     width: 100%;
     max-width: 1900px;
     height: 1250px;
     margin: 0 auto;
-    background: transparent;    /* Никакого градиента и подложки */
-    border-radius: 0;
-    box-shadow: none;           /* Убираем внутреннюю тень */
     overflow: hidden;
 }
 
-/* Убираем декоративную звёздную пыль (::before) */
-.portal-map::before {
-    display: none;
-}
-
-/* Обёртка портала (ссылка) */
+/* Портал (ссылка) */
 .portal {
     position: absolute;
     left: var(--x);
@@ -236,56 +133,44 @@ img {
     cursor: pointer;
 }
 
-/* ----- ПОРТАЛ: туманный овал, БЕЗ анимаций ----- */
+/* Туманный овал портала */
 .portal-ellipse {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background:
-        radial-gradient(ellipse at center,
-            #ffffff 0%,
-            #f4f8ff 30%,
-            #d6e4f0 50%,
-            #aebfd2 68%,
-            rgba(170, 190, 210, 0.35) 80%,
-            transparent 92%);
-    border: none;
+    background: radial-gradient(ellipse at center,
+        #ffffff 0%, #f4f8ff 30%, #d6e4f0 50%,
+        #aebfd2 68%, rgba(170,190,210,0.35) 80%, transparent 92%);
     box-shadow:
-        0 0 20px 5px rgba(190, 210, 235, 0.65),
-        inset 0 0 25px 8px rgba(255, 255, 255, 0.95);
+        0 0 20px 5px rgba(190,210,235,0.65),
+        inset 0 0 25px 8px rgba(255,255,255,0.95);
     filter: blur(0.4px);
-    transition: box-shadow 0.4s ease, filter 0.4s ease; /* только мягкое усиление тени при клике */
+    transition: box-shadow 0.4s ease;
     overflow: visible;
 }
-
-/* Внешняя дымка — статичная, без пульсации */
+/* Внешняя дымка */
 .portal-ellipse::before {
     content: "";
     position: absolute;
     inset: -18px;
     border-radius: 50%;
-    background:
-        radial-gradient(ellipse at center,
-            transparent 52%,
-            rgba(180, 200, 220, 0.35) 68%,
-            rgba(150, 175, 200, 0.18) 80%,
-            transparent 92%);
+    background: radial-gradient(ellipse at center,
+        transparent 52%, rgba(180,200,220,0.35) 68%,
+        rgba(150,175,200,0.18) 80%, transparent 92%);
     filter: blur(6px);
     pointer-events: none;
-    /* animation: portalPulse — УБРАНО */
 }
 
-/* Внутреннее кольцо — СТАТИЧНОЕ, без вращения */
+/* Внутреннее статичное кольцо */
 .portal-ring {
     position: absolute;
     inset: 16px 30px;
     border-radius: 50%;
-    border: 1.5px dashed rgba(160, 185, 210, 0.55);
+    border: 1.5px dashed rgba(160,185,210,0.55);
     pointer-events: none;
-    /* animation: spin — УБРАНО */
 }
 
-/* Надпись ПОД порталом */
+/* Подпись под порталом */
 .portal-label {
     position: absolute;
     top: calc(100% + 10px);
@@ -297,11 +182,10 @@ img {
     font-weight: 600;
     color: #5c2808;
     line-height: 1.25;
-    transition: color 0.3s ease;
     pointer-events: none;
 }
 
-/* ----- Кицунэко: появляется СПРАВА, НЕ двигает портал ----- */
+/* Кицунэко справа (появляется при наведении) */
 .portal-fox {
     position: absolute;
     right: -28px;
@@ -309,44 +193,35 @@ img {
     transform: translate(20px, -50%);
     font-size: 46px;
     opacity: 0;
-    filter: drop-shadow(0 0 8px rgba(255, 200, 120, 0.7));
+    filter: drop-shadow(0 0 8px rgba(255,200,120,0.7));
     transition: opacity 0.35s ease, transform 0.35s ease;
     pointer-events: none;
     z-index: 3;
 }
-
-/* Hover: ТОЛЬКО появляется Кицунэко. Порталы не масштабируются и не сияют оранжевым! */
 .portal:hover .portal-fox {
     opacity: 1;
     transform: translate(0, -50%);
 }
-/* Убираем любые изменения портала при hover (нет scale, нет оранжевого свечения) */
-.portal:hover .portal-ellipse,
-.portal:hover .portal-ring,
-.portal:hover .portal-label {
-    /* ничего не меняем */
-}
 
-/* ----- Клик: Кицунэко растворяется в тумане портала ----- */
+/* Клик: Кицунэко растворяется в тумане */
 .portal.entering .portal-fox {
     opacity: 0;
     transform: translate(-60px, -50%) scale(0.4);
     filter: drop-shadow(0 0 15px #d6e4f0) blur(2px);
     transition: all 0.55s ease;
 }
-/* Портал при клике слегка усиливает туман (не оранжевый, а бело-голубой) */
 .portal.entering .portal-ellipse {
     box-shadow:
-        0 0 45px 14px rgba(220, 235, 255, 0.95),
-        inset 0 0 40px 14px rgba(255, 255, 255, 1);
-    transition: box-shadow 0.55s ease;
+        0 0 45px 14px rgba(220,235,255,0.95),
+        inset 0 0 40px 14px rgba(255,255,255,1);
 }
 
-/* SVG-линии созвездия (между порталами) */
+/* Линии-созвездие между порталами */
 .portal-lines {
     position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     z-index: 1;
     pointer-events: none;
 }
@@ -357,67 +232,33 @@ img {
     stroke-dasharray: 6 9;
     stroke-linecap: round;
     opacity: 0.7;
-    animation: dash 45s linear infinite; /* линии-созвездия между порталами можно оставить анимированными — они снаружи */
+    animation: dash 45s linear infinite;
 }
 @keyframes dash {
     to { stroke-dashoffset: -1000; }
 }
 
-
+/* ===== АДАПТИВ ===== */
 @media (max-width: 768px) {
     nav {
         justify-content: center;
         padding: 12px 10px;
         gap: 10px 15px;
     }
+    nav a { font-size: 14px; }
 
-    nav a {
-        font-size: 14px;
-    }
-
-    h2 {
-        font-size: 16px;
-        padding: 10px 12px;
-    }
+    h2 { font-size: 16px; padding: 10px 12px; }
 
     .buttons {
-        flex-wrap: wrap;       /* Возвращаем перенос только на телефонах */
+        flex-wrap: wrap;
         gap: 12px;
         padding: 12px 10px;
     }
-
     .buttons a {
         padding: 10px 20px;
         font-size: 14px;
-        flex: 1 1 130px; /* Кнопки аккуратно выстраиваются в 2 столбца на телефоне */
+        flex: 1 1 130px;
         text-align: center;
-    }
-
-    /* Ставим «Список миров» и «Что тут есть?» друг под другом */
-    .middle-section {
-        flex-direction: column;
-        gap: 30px;
-        margin: 20px auto;
-    }
-
-    .worlds, .info-box {
-        width: 100%;
-    }
-
-    .worlds h3 {
-        font-size: 30px;
-    }
-
-    .info-box .big-title {
-        font-size: 24px;
-    }
-
-    .info-box li {
-        font-size: 16px;
-    }
-
-    .fox-pic {
-        max-width: 100%;
     }
 
     .bottom-link a {
