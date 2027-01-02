@@ -238,9 +238,6 @@ body {
         width: 100%;
         align-self: stretch;
     }
-}
-
-@media (max-width: 750px) {
     .intro-row, .two-sides {
         flex-direction: column;
     }
