@@ -34,8 +34,14 @@
 
 <div class="split-block">
     <div class="left-gallery">
-        <!-- Сюда потом вставите <img> с артами героев -->
+        <div class="slider-container">
+            <div class="slides">
+                <img src="images/kitsuneko.png" class="slide active" alt="Кицунэко">
+                </div>
+            <button class="prev-btn" onclick="changeSlide(this, -1)">❮</button>
+            <button class="next-btn" onclick="changeSlide(this, 1)">❯</button>
     </div>
+</div>
 
     <div class="right-text">
   <p>
@@ -54,7 +60,6 @@
 📖 ПАСПОРТ ПРОЕКТА: «КИЦУНЭКО. ЛИСЬЕ ДИТЯ»<br>
  🎭 ЖАНР:<br>
 Подростковое эпическое фэнтези с элементами: психологической драмы, мистики, приключений, музыкального фэнтези<br>
-> Это история не про «девочку», а про *одиночество богини, которая учится быть своей среди людей*.<br>
  🧭 ЦЕЛЕВАЯ АУДИТОРИЯ:<br>
 12–17 лет (но спокойно заходит и старшим, тем, кто когда-либо чувствовал себя изгоем или носил маску, чтобы выжить)<br>
  ⏱️ ВРЕМЕННОЙ ОХВАТ:<br>
@@ -128,4 +133,21 @@
 </div>
 
 </body>
+<script>
+function changeSlide(button, direction) {
+    const container = button.closest('.slider-container');
+    const slides = container.querySelectorAll('.slide');
+    const counter = container.querySelector('.slide-counter');
+
+    let currentIndex = Array.from(slides).findIndex(slide => slide.classList.contains('active'));
+    slides[currentIndex].classList.remove('active');
+
+    let nextIndex = (currentIndex + direction + slides.length) % slides.length;
+    slides[nextIndex].classList.add('active');
+
+    if (counter) {
+        counter.textContent = `${nextIndex + 1} / ${slides.length}`;
+    }
+}
+</script>
 </html>
