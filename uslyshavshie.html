@@ -93,6 +93,31 @@
         </div>
     </div>
 </div>
+
+<div class="feedback-wrapper">
+    <h3 class="feedback-title">✉️ Написать Проводнику</h3>
+    <p class="feedback-sub">Если хочешь что-то сказать, спросить или просто услышать — пиши.</p>
+
+    <form action="https://formspree.io/f/xppreplp" method="POST" class="feedback-form">
+        <!-- Honeypot для ботов -->
+        <div style="display:none;">
+            <label>Не заполняйте: <input name="bot-field"></label>
+        </div>
+
+        <div class="fb-field">
+            <label>Ваше имя или ник</label>
+            <input type="text" name="name" placeholder="Как к вам обращаться?" required>
+        </div>
+
+        <div class="fb-field">
+            <label>Ваше сообщение</label>
+            <textarea name="message" rows="5" placeholder="Пишите..." required></textarea>
+        </div>
+
+        <button type="submit" class="fb-submit">Отправить</button>
+    </form>
+</div>
+
 <div class="buttons">
     <a href="xzt.html">ХЗТ</a>
     <a href="kld.html">Кицунэко</a>

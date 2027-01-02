@@ -140,6 +140,106 @@ body {
     margin: 10px 0 15px 0 !important;
 }
 
+/* ===== ФОРМА ОБРАТНОЙ СВЯЗИ ===== */
+.feedback-wrapper {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 35px 40px;
+    background: #f7f7f9;
+    border-radius: 14px;
+    border: 1px solid #e0e0e0;
+    border-top: 5px solid #ff7518;   /* оранжевая полоса сверху */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.feedback-title {
+    margin: 0 0 5px;
+    font-size: 24px;
+    color: #18181f;
+    text-align: left;
+}
+
+.feedback-sub {
+    margin: 0 0 25px;
+    font-size: 15px;
+    color: #666;
+    font-style: italic;
+}
+
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Поля */
+.fb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fb-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+}
+
+.fb-field input,
+.fb-field textarea {
+    width: 100%;
+    padding: 12px 15px;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #212121;
+    background: #ffffff;
+    border: 1px solid #dcdce3;
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: vertical;
+}
+
+.fb-field input:focus,
+.fb-field textarea:focus {
+    outline: none;
+    border-color: #ff7518;
+    box-shadow: 0 0 0 3px rgba(255, 117, 24, 0.15);
+}
+
+/* Кнопка */
+.fb-submit {
+    align-self: flex-start;
+    background: #ff7518;
+    color: #000;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 3px 12px rgba(255, 117, 24, 0.4);
+}
+
+.fb-submit:hover {
+    background: #d95e0b;
+    transform: translateY(-1px);
+}
+
+/* Адаптив */
+@media (max-width: 600px) {
+    .feedback-wrapper {
+        padding: 25px 20px;
+        margin: 30px 15px;
+    }
+    .fb-submit {
+        width: 100%;
+        align-self: stretch;
+    }
+}
+
 @media (max-width: 750px) {
     .intro-row, .two-sides {
         flex-direction: column;
