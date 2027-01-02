@@ -89,9 +89,6 @@
     margin: 0 0 14px 0;
 }
 
-.text-container .manuscript-text em {
-    color: var(--theme-color, #b35a12);                   /* курсив в цвет темы */
-}
 :root {
     --theme-color: #ff7518;
     --theme-light: rgba(255, 117, 24, 0.12);

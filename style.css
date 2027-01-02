@@ -67,6 +67,11 @@ nav a:hover { color: #ff9e44; }
     color: #6b310a;
 }
 
+h1 {
+    text-align: center;
+    margin: 25px 0 15px 0;
+}
+
 /* ===== ЗАГОЛОВОК H2 ===== */
 h2 {
     text-align: center;
@@ -125,8 +130,8 @@ h2 {
     left: var(--x);
     top: var(--y);
     transform: translate(-50%, -50%);
-    width: 190px;
-    height: 110px;
+    width: 120px;
+    height: 170px;
     text-decoration: none;
     z-index: 2;
     display: block;
